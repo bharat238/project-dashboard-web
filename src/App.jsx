@@ -37,6 +37,7 @@ function useSharedState() {
     try { return JSON.parse(localStorage.getItem(CACHE)) || {}; } catch { return {}; }
   });
   const [status, setStatus] = useState("connecting");
+  const [reason, setReason] = useState("");
   const pending = useRef(0);
   const lastWrite = useRef(0);
 
@@ -45,13 +46,17 @@ function useSharedState() {
     const started = Date.now();
     try {
       const r = await fetch("/api/state");
-      if (!r.ok) throw new Error();
+      if (!r.ok) {
+        let m = "";
+        try { m = (await r.json()).error || ""; } catch {}
+        throw new Error(m || `Server answered ${r.status}`);
+      }
       const j = await r.json();
       if (pending.current > 0 || started < lastWrite.current) return;
       setDone(j.done || {});
       localStorage.setItem(CACHE, JSON.stringify(j.done || {}));
-      setStatus("live");
-    } catch { setStatus("offline"); }
+      setStatus("live"); setReason("");
+    } catch (e) { setStatus("offline"); setReason(e.message || ""); }
   }, []);
 
   useEffect(() => {
@@ -75,13 +80,13 @@ function useSharedState() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, done: on, by }),
       });
-      if (!r.ok) throw new Error();
-      setStatus("live");
-    } catch { setStatus("offline"); }
+      if (!r.ok) throw new Error(`Save failed (${r.status})`);
+      setStatus("live"); setReason("");
+    } catch (e) { setStatus("offline"); setReason(e.message || "Save failed"); }
     finally { pending.current--; lastWrite.current = Date.now(); }
   }, [done]);
 
-  return { done, status, toggle };
+  return { done, status, reason, toggle };
 }
 
 function useRoute() {
@@ -96,7 +101,7 @@ function useRoute() {
 }
 
 export default function App() {
-  const { done, status, toggle } = useSharedState();
+  const { done, status, reason, toggle } = useSharedState();
   const route = useRoute();
   const [me, setMe] = useState(() => localStorage.getItem(ME) || "");
   const [nudge, setNudge] = useState(false);
@@ -123,7 +128,7 @@ export default function App() {
     return s;
   }, [done, today]);
 
-  const label = status === "live" ? "Live, shared with team" : status === "offline" ? "Not synced, saved on this device" : "Connecting";
+  const label = status === "live" ? "Live, shared with team" : status === "offline" ? `Not synced, only on this device${reason ? ": " + reason : ""}` : "Connecting";
   const dayNow = Math.max(1, days.filter((d) => d.date <= today).length);
   const daysLeft = Math.ceil((new Date(data.deadline) - new Date(today)) / 864e5);
   const member = members.find((m) => slug(m) === route);
