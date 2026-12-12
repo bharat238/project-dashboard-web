@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import data from "./data.json";
+import InstallPrompt, { InstallButton } from "./InstallPrompt.jsx";
 
 const { members, days, milestones, learn, prompts, helpers, endOfDay, standup } = data;
 const byKey = Object.fromEntries(members.map((m) => [m.key, m]));
@@ -142,6 +143,7 @@ export default function App() {
           {members.map((m) => (
             <button key={m.key} className={me === m.name ? "on" : ""} onClick={() => pick(m.name)}>{m.name}</button>
           ))}
+          <InstallButton />
         </div>
       </header>
 
@@ -163,6 +165,7 @@ export default function App() {
           : route === "prompts" ? <PromptsPage />
           : <Overview done={done} stats={stats} today={today} dayNow={dayNow} daysLeft={daysLeft} />}
       </main>
+      <InstallPrompt />
     </div>
   );
 }
