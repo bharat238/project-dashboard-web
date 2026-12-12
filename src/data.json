@@ -1,0 +1,1737 @@
+{
+ "deadline": "2027-01-07",
+ "members": [
+  {
+   "key": "M1",
+   "name": "Bharat",
+   "role": "Backend, Database, Team Lead"
+  },
+  {
+   "key": "M2",
+   "name": "Abhishek",
+   "role": "Web Dashboard and Network"
+  },
+  {
+   "key": "M3",
+   "name": "Akash",
+   "role": "Android App and Intercom"
+  }
+ ],
+ "milestones": [
+  {
+   "id": "r1",
+   "title": "Report 1",
+   "date": "2026-12-12",
+   "goal": "Repo, CI, database, screen mock ups"
+  },
+  {
+   "id": "r2",
+   "title": "Report 2",
+   "date": "2026-12-19",
+   "goal": "Login, rooms, check in (fake router), APK on phone"
+  },
+  {
+   "id": "r3",
+   "title": "Report 3",
+   "date": "2026-12-26",
+   "goal": "Checkout, real router cut off, live call"
+  },
+  {
+   "id": "r4",
+   "title": "Report 4",
+   "date": "2027-01-02",
+   "goal": "Whole journey, deployed, feature freeze"
+  },
+  {
+   "id": "fin",
+   "title": "Final submission",
+   "date": "2027-01-07",
+   "goal": "Release, documents, demo"
+  }
+ ],
+ "learn": {
+  "M1": {
+   "role": "Backend, Database, Team Lead",
+   "items": [
+    {
+     "id": "l-M1-1",
+     "text": "HTTP and REST"
+    },
+    {
+     "id": "l-M1-2",
+     "text": "TypeScript basics"
+    },
+    {
+     "id": "l-M1-3",
+     "text": "SQL: select, join, constraint, transaction"
+    },
+    {
+     "id": "l-M1-4",
+     "text": "Fastify routes and validation"
+    },
+    {
+     "id": "l-M1-5",
+     "text": "Sessions and password hashing"
+    },
+    {
+     "id": "l-M1-6",
+     "text": "Docker Compose"
+    },
+    {
+     "id": "l-M1-7",
+     "text": "Leading: stand up, review, deciding what to cut"
+    }
+   ]
+  },
+  "M2": {
+   "role": "Web Dashboard and Network",
+   "items": [
+    {
+     "id": "l-M2-1",
+     "text": "React components, state, forms"
+    },
+    {
+     "id": "l-M2-2",
+     "text": "Tailwind layout"
+    },
+    {
+     "id": "l-M2-3",
+     "text": "IP, subnet, DHCP, DNS"
+    },
+    {
+     "id": "l-M2-4",
+     "text": "MikroTik basics and HotSpot"
+    },
+    {
+     "id": "l-M2-5",
+     "text": "Firewall and VLAN"
+    },
+    {
+     "id": "l-M2-6",
+     "text": "Calling an HTTPS API"
+    }
+   ]
+  },
+  "M3": {
+   "role": "Android App and Intercom",
+   "items": [
+    {
+     "id": "l-M3-1",
+     "text": "React basics"
+    },
+    {
+     "id": "l-M3-2",
+     "text": "Capacitor workflow"
+    },
+    {
+     "id": "l-M3-3",
+     "text": "Android permissions"
+    },
+    {
+     "id": "l-M3-4",
+     "text": "WebSocket"
+    },
+    {
+     "id": "l-M3-5",
+     "text": "WebRTC offer, answer, ICE"
+    },
+    {
+     "id": "l-M3-6",
+     "text": "TURN"
+    },
+    {
+     "id": "l-M3-7",
+     "text": "APK signing"
+    }
+   ]
+  }
+ },
+ "prompts": {
+  "P00": {
+   "id": "P00",
+   "owner": "All",
+   "title": "Understand the project",
+   "about": "The agent reads everything and teaches it back before any code.",
+   "text": "Follow AGENTS.md. Task P00. First show a short plan and files to change, then wait for my go.\nRead AGENTS.md, README.md and every file in docs/. Write no code. I am Member <number> in docs/10_team_guide.md. Explain in simple English what we are building, how check in, WiFi access, the WhatsApp link, calling and checkout work, my folders and tasks, what I depend on, and the security rules. List anything unclear or conflicting. Then ask me 5 questions to test my understanding.",
+   "done": "You answer the 5 questions correctly",
+   "check": "Draw the system on paper without looking",
+   "words": "architecture, requirement"
+  },
+  "P01": {
+   "id": "P01",
+   "owner": "M1",
+   "title": "Project setup (monorepo)",
+   "about": "One repository holding server, dashboard, guest app and shared code, with automatic checks.",
+   "text": "Follow AGENTS.md. Task P01. First show a short plan and files to change, then wait for my go.\nCreate a pnpm monorepo: apps/server, apps/dashboard, apps/guest, packages/shared, infra/. TypeScript strict with a shared base config. Server: Fastify with GET /api/health and a test. Dashboard and guest: React, Vite, Tailwind, showing only the app name. Root scripts: lint, format, typecheck, test, build. infra/docker-compose.yml with PostgreSQL only, health check, credentials from .env. Add .env.example, .gitignore, a GitHub Actions workflow (frozen lockfile install, lint, typecheck, test, build) and a Run locally section in README. Use current stable versions and read their official setup docs. Branch setup/monorepo.",
+   "done": "lint, typecheck, test, build pass; database container healthy; CI green",
+   "check": "Run every command yourself on your laptop",
+   "words": "monorepo, CI, lockfile, environment variable"
+  },
+  "P02": {
+   "id": "P02",
+   "owner": "M1",
+   "title": "Shared contracts",
+   "about": "Agree the shape of every request and event first, so three people can work in parallel.",
+   "text": "Follow AGENTS.md. Task P02. First show a short plan and files to change, then wait for my go.\nIn packages/shared define Zod schemas and TypeScript types for every REST endpoint, error shape and socket event in docs/05_database_api.md. No server logic. Export example valid objects for use as mock data. Add tests for valid and invalid input.",
+   "done": "Merged; Members 2 and 3 can import the types",
+   "check": "Send a wrong shape in a test and see it fail",
+   "words": "API contract, schema, validation, mock"
+  },
+  "P03": {
+   "id": "P03",
+   "owner": "M1",
+   "title": "Database schema",
+   "about": "Tables, relations and rules that keep data correct even if code has bugs.",
+   "text": "Follow AGENTS.md. Task P03. First show a short plan and files to change, then wait for my go.\nAdd the Drizzle schema and migrations for every table in docs/05_database_api.md, with foreign keys, check constraints, unique indexes and the partial unique index that allows only one open booking per room. Add a seed command for rooms only (no fake guests). Test against a real PostgreSQL.",
+   "done": "Migration runs on an empty database; double occupancy test fails as expected",
+   "check": "Open the database and try inserting two active bookings for one room",
+   "words": "table, primary key, foreign key, constraint, index, migration, normalization"
+  },
+  "P04": {
+   "id": "P04",
+   "owner": "M1",
+   "title": "Staff login and roles",
+   "about": "Who you are (authentication) and what you may do (authorization).",
+   "text": "Follow AGENTS.md. Task P04. First show a short plan and files to change, then wait for my go.\nAdd staff login, logout and me endpoints: Argon2id hashing, random session token stored hashed, HttpOnly Secure SameSite=Strict cookie, Origin check, 30 minute idle timeout, lockout after repeated failures, roles admin and receptionist as a reusable guard. Add a command to create the first admin by prompting for a password. Write tests for each rule.",
+   "done": "All auth tests pass",
+   "check": "Try 10 wrong passwords; try an admin route as receptionist",
+   "words": "authentication, authorization, hashing, salt, session, cookie, RBAC"
+  },
+  "P05": {
+   "id": "P05",
+   "owner": "M2",
+   "title": "Dashboard shell and login",
+   "about": "The frame of the reception website.",
+   "text": "Follow AGENTS.md. Task P05. First show a short plan and files to change, then wait for my go.\nIn apps/dashboard build the layout and login screen using docs/06_ui_ux.md tokens: side menu (Rooms, Calls, History, Admin), protected routes, loading, error and offline states. Use shared types; mock the API until the real login is merged, then switch to it. Keyboard accessible.",
+   "done": "Login works against the real server",
+   "check": "Use it with keyboard only; stop the server and see the offline message",
+   "words": "component, state, routing, accessibility"
+  },
+  "P06": {
+   "id": "P06",
+   "owner": "M2",
+   "title": "Room management",
+   "about": "Admin adds the rooms that can be booked.",
+   "text": "Follow AGENTS.md. Task P06. First show a short plan and files to change, then wait for my go.\nAdd rooms API (list, create, update, deactivate) with admin only writes, and the admin screen. Validate with shared schemas. Tests for permissions and duplicate room numbers.",
+   "done": "Receptionist cannot edit rooms",
+   "check": "Add the same room number twice",
+   "words": "CRUD, REST, status code"
+  },
+  "P07": {
+   "id": "P07",
+   "owner": "M1",
+   "title": "Fake router",
+   "about": "A pretend router, so everyone can build without hardware.",
+   "text": "Follow AGENTS.md. Task P07. First show a short plan and files to change, then wait for my go.\nCreate the RouterGateway interface from docs/03_TRD.md and FakeRouter (in memory) with switches to simulate offline, slow and partial failure. Every method must be safe to run twice. Unit tests.",
+   "done": "Tests cover failure and repeat calls",
+   "check": "Read the interface and explain each method",
+   "words": "interface, dependency injection, idempotency, test double"
+  },
+  "P08": {
+   "id": "P08",
+   "owner": "M1",
+   "title": "Check in API",
+   "about": "One action creates booking, WiFi token and app code.",
+   "text": "Follow AGENTS.md. Task P08. First show a short plan and files to change, then wait for my go.\nAdd POST /bookings and booking reads. In one database transaction create booking (status provisioning), voucher and activation code; then create the router user; on confirmation mark active, on failure keep provisioning with a retry. WiFi token: 8 characters from 23456789ABCDEFGHJKMNPQRSTUVWXYZ using crypto random, stored AES-256-GCM encrypted. Activation code stored hashed. Audit every action.",
+   "done": "Tests: success, room occupied, router offline",
+   "check": "Look in the database: no readable token",
+   "words": "transaction, encryption, hashing, audit log"
+  },
+  "P09": {
+   "id": "P09",
+   "owner": "M2",
+   "title": "Check in screens",
+   "about": "The screen the receptionist uses most.",
+   "text": "Follow AGENTS.md. Task P09. First show a short plan and files to change, then wait for my go.\nBuild rooms list with status, the new check in form (default checkout next day 11:00) and the result screen with token, activation code, QR and a printable slip. Show server errors in plain words. Prevent double submit.",
+   "done": "A check in takes under 60 seconds; slip prints",
+   "check": "Time a teammate who has never seen it",
+   "words": "form validation, optimistic UI, print CSS"
+  },
+  "P10": {
+   "id": "P10",
+   "owner": "M1",
+   "title": "Checkout, extend, expiry",
+   "about": "Remove access reliably, even after a crash.",
+   "text": "Follow AGENTS.md. Task P10. First show a short plan and files to change, then wait for my go.\nAdd extend and checkout endpoints, the expiry job and the revocation worker using the revocation_jobs table, following the booking states in docs/04. Steps: block sessions and codes, disable router user, remove active sessions, remove cookies, remove user, verify. Retry with exponential backoff, alert after 3 failures, resume after restart. Never mark closed without verification.",
+   "done": "Tests: router offline gives revoking then closes; restart mid job resumes",
+   "check": "Kill the server during checkout and start it again",
+   "words": "state machine, background job, retry, backoff"
+  },
+  "P11": {
+   "id": "P11",
+   "owner": "M2",
+   "title": "Booking detail screens",
+   "about": "Extend, check out and see progress.",
+   "text": "Follow AGENTS.md. Task P11. First show a short plan and files to change, then wait for my go.\nBuild booking detail: devices, calls, Extend, Reissue code, Check out with confirmation, live revocation step status and a persistent banner when revocation is pending.",
+   "done": "Pending state is clearly visible with FakeRouter offline",
+   "check": "Turn router simulation off and watch",
+   "words": "UI states, confirmation dialog"
+  },
+  "P12": {
+   "id": "P12",
+   "owner": "M1",
+   "title": "Guest activation API",
+   "about": "The app proves it belongs to a current guest.",
+   "text": "Follow AGENTS.md. Task P12. First show a short plan and files to change, then wait for my go.\nAdd POST /guest/activate (single use code, expiry, 5 attempts per 15 minutes per IP and per code), GET /guest/me and logout. Return an opaque random token stored only as a hash, expiring at checkout. Guest identity comes only from the token. Add reissue code for staff. Tests for reuse, expiry, brute force and access to another booking.",
+   "done": "Reused code rejected; rate limit returns 429",
+   "check": "Call the API with another booking id",
+   "words": "bearer token, rate limiting, IDOR"
+  },
+  "P13": {
+   "id": "P13",
+   "owner": "M3",
+   "title": "Guest app screens",
+   "about": "What the guest sees.",
+   "text": "Follow AGENTS.md. Task P13. First show a short plan and files to change, then wait for my go.\nIn apps/guest build activation, home, calling and in call screens from docs/06 with mock data and every listed error state. Large touch targets. No internet fonts.",
+   "done": "All states reachable from a developer switch",
+   "check": "Give the phone to a family member",
+   "words": "mobile first, touch target, UX state"
+  },
+  "P14": {
+   "id": "P14",
+   "owner": "M3",
+   "title": "Android APK with Capacitor",
+   "about": "Turn the web app into an installable Android app.",
+   "text": "Follow AGENTS.md. Task P14. First show a short plan and files to change, then wait for my go.\nAdd Capacitor Android to apps/guest following current official docs. App id in.lodgelink.guest. Store the guest token with a Keystore backed secure storage plugin (propose options and ask before adding). Add microphone permission handling. Debug builds trust the mkcert CA through a debug only network security config. Document exact build commands in README.",
+   "done": "Debug APK installs and opens on a real phone",
+   "check": "Uninstall and reinstall on a second phone",
+   "words": "APK, SDK, permission, keystore"
+  },
+  "P15": {
+   "id": "P15",
+   "owner": "M3",
+   "title": "Call signaling",
+   "about": "Ringing, accepting and ending, before any audio.",
+   "text": "Follow AGENTS.md. Task P15. First show a short plan and files to change, then wait for my go.\nAdd Socket.IO signaling in apps/server/src/calls: authenticate staff and guest sockets, implement the events in docs/05 with a call state machine (ringing, accepted, ended, missed, declined, busy), 30 second ring timeout, one active call per room. Server chooses the peer. Validate every event. Write calls table. Socket tests.",
+   "done": "Tests prove a guest cannot touch another call",
+   "check": "Send events with a wrong call id",
+   "words": "WebSocket, event, signaling, finite state machine"
+  },
+  "P16": {
+   "id": "P16",
+   "owner": "M3",
+   "title": "TURN server",
+   "about": "A relay that carries the audio safely.",
+   "text": "Follow AGENTS.md. Task P16. First show a short plan and files to change, then wait for my go.\nAdd coturn to infra using the latest patched release. Use time limited credentials (use-auth-secret), issued by the server only for an accepted call. Deny all peers except the server's own relay address, including IPv4 mapped IPv6 forms, disable CLI and multicast, set quotas. Read the current coturn security guidance and explain each setting in comments. Add a script that tries to relay to the router address and expects refusal.",
+   "done": "Relay to router refused; valid call credential works",
+   "check": "Run the script yourself",
+   "words": "NAT, ICE, STUN, TURN, HMAC"
+  },
+  "P17": {
+   "id": "P17",
+   "owner": "M3",
+   "title": "Audio in the guest app",
+   "about": "Real two way voice.",
+   "text": "Follow AGENTS.md. Task P17. First show a short plan and files to change, then wait for my go.\nImplement WebRTC in the guest app with iceTransportPolicy relay: get microphone, offer, answer, ICE exchange, mute, speaker, end, cleanup of tracks and connections, reconnect handling and clear messages for permission denied.",
+   "done": "Guest voice heard on a test page",
+   "check": "Make 10 calls in a row; check the mic indicator turns off",
+   "words": "WebRTC, SDP, ICE candidate, media stream"
+  },
+  "P18": {
+   "id": "P18",
+   "owner": "M3",
+   "title": "Reception call screen",
+   "about": "Reception answers from the dashboard.",
+   "text": "Follow AGENTS.md. Task P18. First show a short plan and files to change, then wait for my go.\nIn apps/dashboard add the incoming call bar from docs/06 over any page with room number, ringtone, Accept, Decline, in call timer, mute, end, and missed call list. Handle two simultaneous calls (second gets busy). Tell Member 2 before editing dashboard layout.",
+   "done": "Two way audio with internet unplugged",
+   "check": "Unplug the WAN cable and call",
+   "words": "autoplay policy, concurrency"
+  },
+  "P19": {
+   "id": "P19",
+   "owner": "M2",
+   "title": "Real MikroTik router",
+   "about": "Replace the pretend router with the real one.",
+   "text": "Follow AGENTS.md. Task P19. First show a short plan and files to change, then wait for my go.\nImplement MikroTikRouter for the RouterGateway interface using RouterOS 7 REST over HTTPS with certificate verification against our CA, timeouts, and no credentials in logs. PUT creates, PATCH updates, DELETE removes. Usernames prefixed lg_. Check each path and property against the official manual and this router's version. Add an opt in integration test that uses the real router.",
+   "done": "Check in and checkout change the router as seen in WinBox",
+   "check": "Watch IP > Hotspot > Users and Active during a test",
+   "words": "REST client, TLS certificate, integration test"
+  },
+  "P20": {
+   "id": "P20",
+   "owner": "M2",
+   "title": "Reconcile and session log",
+   "about": "Catch anything left behind and keep records.",
+   "text": "Follow AGENTS.md. Task P20. First show a short plan and files to change, then wait for my go.\nAdd the reconcile job (remove unknown or expired lg_ users, never touch others) and the session sync job writing network_sessions, plus the retention cleanup job using LOG_RETENTION_DAYS.",
+   "done": "A manually created lg_ orphan is removed; a non lg_ user is untouched",
+   "check": "Create both users in WinBox",
+   "words": "reconciliation, data retention"
+  },
+  "P21": {
+   "id": "P21",
+   "owner": "M3",
+   "title": "Revocation in the app",
+   "about": "Checkout ends calls and leaves only a thank you.",
+   "text": "Follow AGENTS.md. Task P21. First show a short plan and files to change, then wait for my go.\nOn revocation end any active call, notify both sides, and make the guest app clear token and data and show only the thank you screen. Also trigger on 401 and when stored checkout time passes. A new stay link must work again.",
+   "done": "Checkout during a call ends it; screen shows only thank you",
+   "check": "Also test with the phone off WiFi past checkout time",
+   "words": "session invalidation"
+  },
+  "P22": {
+   "id": "P22",
+   "owner": "M2",
+   "title": "Send on WhatsApp",
+   "about": "Reception sends link and token in one tap.",
+   "text": "Follow AGENTS.md. Task P22. First show a short plan and files to change, then wait for my go.\nAdd Send on WhatsApp on the check in result and booking detail: preview then open a wa.me link with encoded message containing stay link (code after #), WiFi name, WiFi token and 4 short steps. Validate Indian phone numbers. Ask reception to confirm the number.",
+   "done": "Message arrives correctly on a team phone",
+   "check": "Send to your own number",
+   "words": "URL encoding, deep link"
+  },
+  "P23": {
+   "id": "P23",
+   "owner": "M3",
+   "title": "Download page and App Links",
+   "about": "The link downloads or opens the app.",
+   "text": "Follow AGENTS.md. Task P23. First show a short plan and files to change, then wait for my go.\nCreate a static download page (APK, version, SHA-256, install steps, no guest data, no analytics) and Android App Links for /s with assetlinks.json using the release certificate fingerprint. The app reads the code from the URL fragment and activates.",
+   "done": "New phone downloads; installed phone opens the app",
+   "check": "Check the fingerprint matches",
+   "words": "App Links, digest, static hosting"
+  },
+  "P24": {
+   "id": "P24",
+   "owner": "M1",
+   "title": "History, audit and health",
+   "about": "See what happened and whether the router is alive.",
+   "text": "Follow AGENTS.md. Task P24. First show a short plan and files to change, then wait for my go.\nAdd calls, sessions, audit (admin only) and router health endpoints with pagination, then agree with Member 2 on the screens.",
+   "done": "Receptionist cannot read audit",
+   "check": "Open page 2 of a long list",
+   "words": "pagination, observability, logging"
+  },
+  "P25": {
+   "id": "P25",
+   "owner": "M1",
+   "title": "Admin two factor (optional)",
+   "about": "A second proof for the most powerful account. Skip if behind.",
+   "text": "Follow AGENTS.md. Task P25. First show a short plan and files to change, then wait for my go.\nAdd TOTP two factor for admin: encrypted secret, QR enrolment, verification with a small time window, rate limit, recovery codes stored hashed.",
+   "done": "Login needs the code",
+   "check": "Test with a phone authenticator",
+   "words": "2FA, TOTP"
+  },
+  "P26": {
+   "id": "P26",
+   "owner": "M1",
+   "title": "End to end tests",
+   "about": "A robot does the whole journey.",
+   "text": "Follow AGENTS.md. Task P26. First show a short plan and files to change, then wait for my go.\nAdd Playwright tests with FakeRouter: admin login, create room, check in, activate guest through API, call signaling, checkout, verify access refused. Run in CI.",
+   "done": "Green in CI",
+   "check": "Break checkout on purpose and see it fail",
+   "words": "E2E test, regression"
+  },
+  "P27": {
+   "id": "P27",
+   "owner": "M1",
+   "title": "Production deployment",
+   "about": "Run it like a real product on the lodge PC.",
+   "text": "Follow AGENTS.md. Task P27. First show a short plan and files to change, then wait for my go.\nCreate production Docker Compose for Caddy, server, PostgreSQL and coturn with restart policies, health checks, non root users, only needed ports published, database not exposed, and a deploy guide a new person can follow from a clean Linux machine. Use docs/11_deployment.md as the base.",
+   "done": "Fresh machine deploys from the guide",
+   "check": "A teammate follows it without help",
+   "words": "container, reverse proxy, HTTPS, port"
+  },
+  "P28": {
+   "id": "P28",
+   "owner": "M1",
+   "title": "Backup and restore",
+   "about": "A backup you never restored is not a backup.",
+   "text": "Follow AGENTS.md. Task P28. First show a short plan and files to change, then wait for my go.\nAdd a daily encrypted pg_dump backup script with rotation and a restore script. Document and test restore into a new database.",
+   "done": "Restore proven",
+   "check": "Delete a test database and restore it",
+   "words": "backup, restore, RPO, RTO"
+  },
+  "P29": {
+   "id": "P29",
+   "owner": "All",
+   "title": "Security review",
+   "about": "Find gaps before someone else does.",
+   "text": "Follow AGENTS.md. Task P29. First show a short plan and files to change, then wait for my go.\nReview only my folders against every row of docs/07_security.md and AGENTS.md. Report each gap with severity, file and line, and how to reproduce. Do not fix yet. Say what you could not verify.",
+   "done": "Gap list written, then fixed one per prompt",
+   "check": "Reproduce each gap yourself",
+   "words": "threat model, vulnerability, severity"
+  },
+  "P30": {
+   "id": "P30",
+   "owner": "M3",
+   "title": "Signed release APK",
+   "about": "The version you can give to guests.",
+   "text": "Follow AGENTS.md. Task P30. First show a short plan and files to change, then wait for my go.\nSet up release signing with a keystore kept outside Git, versionCode and versionName, no debug trust settings in release, and a documented build producing the APK and its SHA-256. Check current Google developer verification requirements and tell me what we must register.",
+   "done": "Signed APK installs; release does not trust mkcert",
+   "check": "Decompile and search for secrets",
+   "words": "code signing, keystore, release build"
+  },
+  "P31": {
+   "id": "P31",
+   "owner": "M1",
+   "title": "Documentation",
+   "about": "So a stranger can run and use it.",
+   "text": "Follow AGENTS.md. Task P31. First show a short plan and files to change, then wait for my go.\nWrite the README, a receptionist user manual with screenshots we provide, an admin guide, an API summary and a known limitations list. Only describe features that exist; mark others as planned.",
+   "done": "A friend can follow the manual",
+   "check": "Compare every claim with the running app",
+   "words": "technical writing"
+  }
+ },
+ "helpers": [
+  {
+   "id": "H1",
+   "title": "Debug",
+   "text": "I ran: <command or steps>. I expected: <result>. I got: <exact error>. Do not change code yet. List likely causes, how to confirm each, then propose the smallest fix."
+  },
+  {
+   "id": "H2",
+   "title": "Explain",
+   "text": "Explain <file> to me as a beginner, section by section. What breaks if this part is removed? Then ask me 3 questions."
+  },
+  {
+   "id": "H3",
+   "title": "Review a pull request",
+   "text": "Review the diff of this branch against AGENTS.md and the task <id>. Report bugs, security problems and missing tests with file and line. Do not edit."
+  },
+  {
+   "id": "H4",
+   "title": "Tests",
+   "text": "Write tests for <feature> covering normal, boundary, invalid input, permission and failure cases. Do not change the feature code. Report failures honestly."
+  },
+  {
+   "id": "H5",
+   "title": "The agent was wrong",
+   "text": "You did <what>. That is wrong because <reason, evidence>. Do not defend it. Explain the cause, fix only that, add a test that would have caught it."
+  },
+  {
+   "id": "H6",
+   "title": "End of day",
+   "text": "Summarise today's changes on this branch: what works (with the command that proves it), what does not, what is unfinished, and the first step for tomorrow."
+  }
+ ],
+ "endOfDay": [
+  "Ran lint, typecheck and tests",
+  "Committed and pushed my branch (this is the backup)",
+  "Opened or updated a pull request",
+  "Reviewed one teammate pull request",
+  "Ticked finished boxes. Unticked boxes move to tomorrow",
+  "Wrote my 3 lines: built today, problem, next step"
+ ],
+ "standup": "9:30 stand up (10 minutes). Each says: finished yesterday, doing today, blocked by. Then git checkout main and git pull.",
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-12-09",
+   "theme": "Foundation",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d1-M1-1",
+      "text": "Add vault docs and team guide to the repo and push"
+     },
+     {
+      "id": "d1-M1-2",
+      "text": "Invite both teammates as GitHub collaborators"
+     },
+     {
+      "id": "d1-M1-3",
+      "text": "Install Git, Node LTS, pnpm, Docker Desktop, Antigravity"
+     },
+     {
+      "id": "d1-M1-4",
+      "text": "Run P01, open a pull request",
+      "prompt": "P01"
+     },
+     {
+      "id": "d1-M1-5",
+      "text": "Prompt P00 Understand the project: You answer the 5 questions correctly",
+      "prompt": "P00"
+     },
+     {
+      "id": "d1-M1-6",
+      "text": "Prompt P01 Project setup (monorepo): lint, typecheck, test, build pass; database container healthy; CI green",
+      "prompt": "P01"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d1-M2-1",
+      "text": "Install tools and clone the repo"
+     },
+     {
+      "id": "d1-M2-2",
+      "text": "Send Magvig the questions in [[Magvig Questions]]"
+     },
+     {
+      "id": "d1-M2-3",
+      "text": "Read [[UI UX]] and [[Router]]"
+     },
+     {
+      "id": "d1-M2-4",
+      "text": "Prompt P00 Understand the project: You answer the 5 questions correctly",
+      "prompt": "P00"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d1-M3-1",
+      "text": "Install tools plus Android Studio"
+     },
+     {
+      "id": "d1-M3-2",
+      "text": "Enable developer options and USB debugging on a real phone"
+     },
+     {
+      "id": "d1-M3-3",
+      "text": "Create and run an empty Android project to prove the setup"
+     },
+     {
+      "id": "d1-M3-4",
+      "text": "Prompt P00 Understand the project: You answer the 5 questions correctly",
+      "prompt": "P00"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Git, monorepo, CI.",
+    "M2": "What a router, IP address, DHCP and DNS are.",
+    "M3": "How an Android app is built and installed."
+   }
+  },
+  {
+   "day": 2,
+   "date": "2026-12-10",
+   "theme": "Contracts and study",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d2-M1-1",
+      "text": "Review and merge P01"
+     },
+     {
+      "id": "d2-M1-2",
+      "text": "Run P02 and merge",
+      "prompt": "P02"
+     },
+     {
+      "id": "d2-M1-3",
+      "text": "Tell the team the contracts are ready"
+     },
+     {
+      "id": "d2-M1-4",
+      "text": "Prompt P02 Shared contracts: Merged; Members 2 and 3 can import the types",
+      "prompt": "P02"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d2-M2-1",
+      "text": "Sketch every dashboard screen on paper"
+     },
+     {
+      "id": "d2-M2-2",
+      "text": "Find a MikroTik router to borrow or price one"
+     },
+     {
+      "id": "d2-M2-3",
+      "text": "Do review of P01 pull request"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d2-M3-1",
+      "text": "Throwaway experiment outside the repo: record mic in a web page and play it"
+     },
+     {
+      "id": "d2-M3-2",
+      "text": "Read about WebRTC offer and answer"
+     },
+     {
+      "id": "d2-M3-3",
+      "text": "Review P02 pull request"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "REST, JSON, schema validation.",
+    "M2": "Subnets, VLAN, firewall basics.",
+    "M3": "WebRTC, permissions."
+   }
+  },
+  {
+   "day": 3,
+   "date": "2026-12-11",
+   "theme": "First features",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d3-M1-1",
+      "text": "Run P03",
+      "prompt": "P03"
+     },
+     {
+      "id": "d3-M1-2",
+      "text": "Test double booking is rejected by the database"
+     },
+     {
+      "id": "d3-M1-3",
+      "text": "Merge after review"
+     },
+     {
+      "id": "d3-M1-4",
+      "text": "Prompt P03 Database schema: Migration runs on an empty database; double occupancy test fails as expected",
+      "prompt": "P03"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d3-M2-1",
+      "text": "Build layout and login with mock data"
+     },
+     {
+      "id": "d3-M2-2",
+      "text": "Prompt P05 Dashboard shell and login: Login works against the real server",
+      "prompt": "P05"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d3-M3-1",
+      "text": "Build guest screens with mock data"
+     },
+     {
+      "id": "d3-M3-2",
+      "text": "Prompt P13 Guest app screens: All states reachable from a developer switch",
+      "prompt": "P13"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Relational database, constraints.",
+    "M2": "React components and state.",
+    "M3": "Mobile UI design."
+   }
+  },
+  {
+   "day": 4,
+   "date": "2026-12-12",
+   "theme": "Report 1",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d4-M1-1",
+      "text": "Merge everything that passes"
+     },
+     {
+      "id": "d4-M1-2",
+      "text": "Run the project from a fresh clone"
+     },
+     {
+      "id": "d4-M1-3",
+      "text": "Fill [[Week 1 Report]]"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d4-M2-1",
+      "text": "Screenshots of dashboard"
+     },
+     {
+      "id": "d4-M2-2",
+      "text": "Report router status and Magvig answers"
+     },
+     {
+      "id": "d4-M2-3",
+      "text": "Fill your part of the report"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d4-M3-1",
+      "text": "Screenshots of guest app screens"
+     },
+     {
+      "id": "d4-M3-2",
+      "text": "Fill your part of the report"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Explaining your work.",
+    "M2": "Explaining your work.",
+    "M3": "Explaining your work."
+   }
+  },
+  {
+   "day": 5,
+   "date": "2026-12-14",
+   "theme": "Login and APK",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d5-M1-1",
+      "text": "Build staff login and roles"
+     },
+     {
+      "id": "d5-M1-2",
+      "text": "Prompt P04 Staff login and roles: All auth tests pass",
+      "prompt": "P04"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d5-M2-1",
+      "text": "Finish screens; connect real login once P04 is merged"
+     },
+     {
+      "id": "d5-M2-2",
+      "text": "Prompt P05 Dashboard shell and login: Login works against the real server",
+      "prompt": "P05"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d5-M3-1",
+      "text": "Add Capacitor and build the first debug APK"
+     },
+     {
+      "id": "d5-M3-2",
+      "text": "Prompt P14 Android APK with Capacitor: Debug APK installs and opens on a real phone",
+      "prompt": "P14"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Hashing, sessions, RBAC.",
+    "M2": "Cookies, CORS, same origin.",
+    "M3": "Capacitor, Gradle."
+   }
+  },
+  {
+   "day": 6,
+   "date": "2026-12-15",
+   "theme": "Rooms and phone",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d6-M1-1",
+      "text": "Write lockout and permission tests"
+     },
+     {
+      "id": "d6-M1-2",
+      "text": "Merge"
+     },
+     {
+      "id": "d6-M1-3",
+      "text": "Review Member 3 APK pull request"
+     },
+     {
+      "id": "d6-M1-4",
+      "text": "Prompt P04 Staff login and roles: All auth tests pass",
+      "prompt": "P04"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d6-M2-1",
+      "text": "Rooms API and screen"
+     },
+     {
+      "id": "d6-M2-2",
+      "text": "Prompt P06 Room management: Receptionist cannot edit rooms",
+      "prompt": "P06"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d6-M3-1",
+      "text": "Install APK on a real phone"
+     },
+     {
+      "id": "d6-M3-2",
+      "text": "Secure storage and mic permission"
+     },
+     {
+      "id": "d6-M3-3",
+      "text": "Prompt P14 Android APK with Capacitor: Debug APK installs and opens on a real phone",
+      "prompt": "P14"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Unit and integration tests.",
+    "M2": "CRUD, HTTP status codes.",
+    "M3": "Android Keystore."
+   }
+  },
+  {
+   "day": 7,
+   "date": "2026-12-16",
+   "theme": "Router basics",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d7-M1-1",
+      "text": "Fake router with failure switches"
+     },
+     {
+      "id": "d7-M1-2",
+      "text": "Prompt P07 Fake router: Tests cover failure and repeat calls",
+      "prompt": "P07"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d7-M2-1",
+      "text": "Router lab: backup, update, set password, create guest network (see [[Router]])"
+     },
+     {
+      "id": "d7-M2-2",
+      "text": "If no router yet, set up CHR in a VM to learn the commands"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d7-M3-1",
+      "text": "Experiment: two browser tabs doing a WebRTC call"
+     },
+     {
+      "id": "d7-M3-2",
+      "text": "Install mkcert and serve the app over HTTPS on the LAN"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Interfaces, idempotency.",
+    "M2": "RouterOS, WinBox.",
+    "M3": "ICE, certificates."
+   }
+  },
+  {
+   "day": 8,
+   "date": "2026-12-17",
+   "theme": "Check in",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d8-M1-1",
+      "text": "Check in API"
+     },
+     {
+      "id": "d8-M1-2",
+      "text": "Prompt P08 Check in API: Tests: success, room occupied, router offline",
+      "prompt": "P08"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d8-M2-1",
+      "text": "Enable HotSpot and log in with a manually created user"
+     },
+     {
+      "id": "d8-M2-2",
+      "text": "Test device limit and removing an active session by hand"
+     },
+     {
+      "id": "d8-M2-3",
+      "text": "Write down the exact commands that worked"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d8-M3-1",
+      "text": "Call signaling"
+     },
+     {
+      "id": "d8-M3-2",
+      "text": "Prompt P15 Call signaling: Tests prove a guest cannot touch another call",
+      "prompt": "P15"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Transactions, encryption.",
+    "M2": "Captive portal.",
+    "M3": "WebSocket, state machine."
+   }
+  },
+  {
+   "day": 9,
+   "date": "2026-12-18",
+   "theme": "Join the pieces",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d9-M1-1",
+      "text": "Failure tests, merge"
+     },
+     {
+      "id": "d9-M1-2",
+      "text": "Help connect screens to API"
+     },
+     {
+      "id": "d9-M1-3",
+      "text": "Prompt P08 Check in API: Tests: success, room occupied, router offline",
+      "prompt": "P08"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d9-M2-1",
+      "text": "Check in screens and printable slip"
+     },
+     {
+      "id": "d9-M2-2",
+      "text": "Prompt P09 Check in screens: A check in takes under 60 seconds; slip prints",
+      "prompt": "P09"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d9-M3-1",
+      "text": "Socket permission tests, merge"
+     },
+     {
+      "id": "d9-M3-2",
+      "text": "Prompt P15 Call signaling: Tests prove a guest cannot touch another call",
+      "prompt": "P15"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Debugging with logs.",
+    "M2": "Forms and validation.",
+    "M3": "Testing real time code."
+   }
+  },
+  {
+   "day": 10,
+   "date": "2026-12-19",
+   "theme": "Report 2",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d10-M1-1",
+      "text": "Demo: login, add room, check in (fake router)"
+     },
+     {
+      "id": "d10-M1-2",
+      "text": "Fill [[Week 2 Report]]"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d10-M2-1",
+      "text": "Demo router hotspot done by hand"
+     },
+     {
+      "id": "d10-M2-2",
+      "text": "Fill report"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d10-M3-1",
+      "text": "Demo APK on phone and signaling tests"
+     },
+     {
+      "id": "d10-M3-2",
+      "text": "Fill report"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Demo skills.",
+    "M2": "Demo skills.",
+    "M3": "Demo skills."
+   }
+  },
+  {
+   "day": 11,
+   "date": "2026-12-21",
+   "theme": "Checkout and relay",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d11-M1-1",
+      "text": "Checkout, extend, expiry, revocation worker"
+     },
+     {
+      "id": "d11-M1-2",
+      "text": "Prompt P10 Checkout, extend, expiry: Tests: router offline gives revoking then closes; restart mid job resumes",
+      "prompt": "P10"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d11-M2-1",
+      "text": "Booking detail screens"
+     },
+     {
+      "id": "d11-M2-2",
+      "text": "Prompt P11 Booking detail screens: Pending state is clearly visible with FakeRouter offline",
+      "prompt": "P11"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d11-M3-1",
+      "text": "coturn with restrictions"
+     },
+     {
+      "id": "d11-M3-2",
+      "text": "Prompt P16 TURN server: Relay to router refused; valid call credential works",
+      "prompt": "P16"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Background jobs, retries.",
+    "M2": "UI for failure states.",
+    "M3": "NAT, TURN."
+   }
+  },
+  {
+   "day": 12,
+   "date": "2026-12-22",
+   "theme": "Real router and audio",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d12-M1-1",
+      "text": "Crash and offline tests, merge"
+     },
+     {
+      "id": "d12-M1-2",
+      "text": "Prompt P10 Checkout, extend, expiry: Tests: router offline gives revoking then closes; restart mid job resumes",
+      "prompt": "P10"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d12-M2-1",
+      "text": "Write MikroTikRouter"
+     },
+     {
+      "id": "d12-M2-2",
+      "text": "Prompt P19 Real MikroTik router: Check in and checkout change the router as seen in WinBox",
+      "prompt": "P19"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d12-M3-1",
+      "text": "Audio from guest app"
+     },
+     {
+      "id": "d12-M3-2",
+      "text": "Prompt P17 Audio in the guest app: Guest voice heard on a test page",
+      "prompt": "P17"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "State recovery.",
+    "M2": "HTTPS API clients.",
+    "M3": "Media streams."
+   }
+  },
+  {
+   "day": 13,
+   "date": "2026-12-23",
+   "theme": "Activation and two way voice",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d13-M1-1",
+      "text": "Guest activation API"
+     },
+     {
+      "id": "d13-M1-2",
+      "text": "Prompt P12 Guest activation API: Reused code rejected; rate limit returns 429",
+      "prompt": "P12"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d13-M2-1",
+      "text": "Test on hardware: check in and checkout end to end"
+     },
+     {
+      "id": "d13-M2-2",
+      "text": "Prompt P19 Real MikroTik router: Check in and checkout change the router as seen in WinBox",
+      "prompt": "P19"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d13-M3-1",
+      "text": "Reception answers; two way audio"
+     },
+     {
+      "id": "d13-M3-2",
+      "text": "Prompt P18 Reception call screen: Two way audio with internet unplugged",
+      "prompt": "P18"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Tokens, rate limiting.",
+    "M2": "Integration testing.",
+    "M3": "Real time UX."
+   }
+  },
+  {
+   "day": 14,
+   "date": "2026-12-24",
+   "theme": "Connect everything",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d14-M1-1",
+      "text": "History, audit, health API"
+     },
+     {
+      "id": "d14-M1-2",
+      "text": "Prompt P24 History, audit and health: Receptionist cannot read audit",
+      "prompt": "P24"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d14-M2-1",
+      "text": "Reconcile and session log"
+     },
+     {
+      "id": "d14-M2-2",
+      "text": "Prompt P20 Reconcile and session log: A manually created lg_ orphan is removed; a non lg_ user is untouched",
+      "prompt": "P20"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d14-M3-1",
+      "text": "Connect guest app to real activation API"
+     },
+     {
+      "id": "d14-M3-2",
+      "text": "Full call from a real phone to the dashboard"
+     },
+     {
+      "id": "d14-M3-3",
+      "text": "Test with internet unplugged"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Logging.",
+    "M2": "Reconciliation.",
+    "M3": "End to end debugging."
+   }
+  },
+  {
+   "day": 15,
+   "date": "2026-12-25",
+   "theme": "Light day: catch up",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d15-M1-1",
+      "text": "Clear your carry over list only"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d15-M2-1",
+      "text": "Clear your carry over list only"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d15-M3-1",
+      "text": "Clear your carry over list only"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Revise your glossary section.",
+    "M2": "Revise your glossary section.",
+    "M3": "Revise your glossary section."
+   }
+  },
+  {
+   "day": 16,
+   "date": "2026-12-26",
+   "theme": "Report 3: core demo",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d16-M1-1",
+      "text": "Demo checkout with router offline then online"
+     },
+     {
+      "id": "d16-M1-2",
+      "text": "Fill [[Week 3 Report]]"
+     },
+     {
+      "id": "d16-M1-3",
+      "text": "Decide what to cut using [[Roadmap]]"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d16-M2-1",
+      "text": "Demo internet cut at checkout on real router"
+     },
+     {
+      "id": "d16-M2-2",
+      "text": "Fill report"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d16-M3-1",
+      "text": "Demo live call"
+     },
+     {
+      "id": "d16-M3-2",
+      "text": "Fill report"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Scope management.",
+    "M2": "Scope management.",
+    "M3": "Scope management."
+   }
+  },
+  {
+   "day": 17,
+   "date": "2026-12-28",
+   "theme": "Guest journey",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d17-M1-1",
+      "text": "Admin two factor (only if no carry over)"
+     },
+     {
+      "id": "d17-M1-2",
+      "text": "Prompt P25 Admin two factor (optional): Login needs the code",
+      "prompt": "P25"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d17-M2-1",
+      "text": "Send on WhatsApp"
+     },
+     {
+      "id": "d17-M2-2",
+      "text": "Prompt P22 Send on WhatsApp: Message arrives correctly on a team phone",
+      "prompt": "P22"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d17-M3-1",
+      "text": "End call on checkout and thank you screen"
+     },
+     {
+      "id": "d17-M3-2",
+      "text": "Prompt P21 Revocation in the app: Checkout during a call ends it; screen shows only thank you",
+      "prompt": "P21"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "2FA.",
+    "M2": "Deep links.",
+    "M3": "Session invalidation."
+   }
+  },
+  {
+   "day": 18,
+   "date": "2026-12-29",
+   "theme": "Deploy and download",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d18-M1-1",
+      "text": "Production compose and Caddy"
+     },
+     {
+      "id": "d18-M1-2",
+      "text": "Prompt P27 Production deployment: Fresh machine deploys from the guide",
+      "prompt": "P27"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d18-M2-1",
+      "text": "History, audit and health screens"
+     },
+     {
+      "id": "d18-M2-2",
+      "text": "Prompt P24 History, audit and health: Receptionist cannot read audit",
+      "prompt": "P24"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d18-M3-1",
+      "text": "Download page and App Links"
+     },
+     {
+      "id": "d18-M3-2",
+      "text": "Prompt P23 Download page and App Links: New phone downloads; installed phone opens the app",
+      "prompt": "P23"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Docker, reverse proxy.",
+    "M2": "Tables, pagination.",
+    "M3": "Static hosting."
+   }
+  },
+  {
+   "day": 19,
+   "date": "2026-12-30",
+   "theme": "Hardening",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d19-M1-1",
+      "text": "Backup and restore drill"
+     },
+     {
+      "id": "d19-M1-2",
+      "text": "Prompt P28 Backup and restore: Restore proven",
+      "prompt": "P28"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d19-M2-1",
+      "text": "Guest isolation and firewall rules"
+     },
+     {
+      "id": "d19-M2-2",
+      "text": "HTTPS login certificate on router"
+     },
+     {
+      "id": "d19-M2-3",
+      "text": "Run the network tests in [[Testing]]"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d19-M3-1",
+      "text": "Test calls: 3 phones, weak signal, screen lock, Bluetooth"
+     },
+     {
+      "id": "d19-M3-2",
+      "text": "Log every bug"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Disaster recovery.",
+    "M2": "Network security.",
+    "M3": "Exploratory testing."
+   }
+  },
+  {
+   "day": 20,
+   "date": "2026-12-31",
+   "theme": "Whole system on one machine",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d20-M1-1",
+      "text": "Deploy on the demo PC"
+     },
+     {
+      "id": "d20-M1-2",
+      "text": "Add end to end tests"
+     },
+     {
+      "id": "d20-M1-3",
+      "text": "Prompt P26 End to end tests: Green in CI",
+      "prompt": "P26"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d20-M2-1",
+      "text": "Run all guest journeys on the real router"
+     },
+     {
+      "id": "d20-M2-2",
+      "text": "Fix top bugs"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d20-M3-1",
+      "text": "Run all call test cases"
+     },
+     {
+      "id": "d20-M3-2",
+      "text": "Fix top bugs"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "E2E testing.",
+    "M2": "Bug triage.",
+    "M3": "Bug triage."
+   }
+  },
+  {
+   "day": 21,
+   "date": "2027-01-01",
+   "theme": "Light day: security review",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d21-M1-1",
+      "text": "Review your folders, list gaps"
+     },
+     {
+      "id": "d21-M1-2",
+      "text": "Prompt P29 Security review: Gap list written, then fixed one per prompt",
+      "prompt": "P29"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d21-M2-1",
+      "text": "Review your folders, list gaps"
+     },
+     {
+      "id": "d21-M2-2",
+      "text": "Prompt P29 Security review: Gap list written, then fixed one per prompt",
+      "prompt": "P29"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d21-M3-1",
+      "text": "Review your folders, list gaps"
+     },
+     {
+      "id": "d21-M3-2",
+      "text": "Prompt P29 Security review: Gap list written, then fixed one per prompt",
+      "prompt": "P29"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "OWASP.",
+    "M2": "OWASP.",
+    "M3": "OWASP."
+   }
+  },
+  {
+   "day": 22,
+   "date": "2027-01-02",
+   "theme": "Report 4: feature freeze",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d22-M1-1",
+      "text": "FEATURE FREEZE: only fixes after today"
+     },
+     {
+      "id": "d22-M1-2",
+      "text": "Fill [[Week 4 Report]]"
+     },
+     {
+      "id": "d22-M1-3",
+      "text": "Full demo"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d22-M2-1",
+      "text": "Fill report"
+     },
+     {
+      "id": "d22-M2-2",
+      "text": "Take final screenshots"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d22-M3-1",
+      "text": "Fill report"
+     },
+     {
+      "id": "d22-M3-2",
+      "text": "Record a backup demo video"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Release management.",
+    "M2": "Release management.",
+    "M3": "Release management."
+   }
+  },
+  {
+   "day": 23,
+   "date": "2027-01-04",
+   "theme": "Fix and release",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d23-M1-1",
+      "text": "Fix security gaps, one per prompt"
+     },
+     {
+      "id": "d23-M1-2",
+      "text": "Tag version v1.0.0-rc1"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d23-M2-1",
+      "text": "Fix dashboard and router bugs"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d23-M3-1",
+      "text": "Signed release APK"
+     },
+     {
+      "id": "d23-M3-2",
+      "text": "Prompt P30 Signed release APK: Signed APK installs; release does not trust mkcert",
+      "prompt": "P30"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Semantic versioning.",
+    "M2": "Regression testing.",
+    "M3": "Code signing."
+   }
+  },
+  {
+   "day": 24,
+   "date": "2027-01-05",
+   "theme": "Documents",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d24-M1-1",
+      "text": "README, manuals, limitations"
+     },
+     {
+      "id": "d24-M1-2",
+      "text": "Prompt P31 Documentation: A friend can follow the manual",
+      "prompt": "P31"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d24-M2-1",
+      "text": "Router setup guide with your real commands"
+     },
+     {
+      "id": "d24-M2-2",
+      "text": "Receptionist manual screenshots"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d24-M3-1",
+      "text": "Install guide for guests"
+     },
+     {
+      "id": "d24-M3-2",
+      "text": "Test release APK on 3 phones"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Documentation.",
+    "M2": "Documentation.",
+    "M3": "Documentation."
+   }
+  },
+  {
+   "day": 25,
+   "date": "2027-01-06",
+   "theme": "Rehearsal",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d25-M1-1",
+      "text": "Restore from backup on the demo PC"
+     },
+     {
+      "id": "d25-M1-2",
+      "text": "Rehearse demo twice with [[Final Report and Demo]]"
+     },
+     {
+      "id": "d25-M1-3",
+      "text": "Tag v1.0.0"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d25-M2-1",
+      "text": "Pack router, cables, power backup"
+     },
+     {
+      "id": "d25-M2-2",
+      "text": "Rehearse your 3 minutes"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d25-M3-1",
+      "text": "Charge phones, keep APK offline copy"
+     },
+     {
+      "id": "d25-M3-2",
+      "text": "Rehearse your 3 minutes"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Presentation.",
+    "M2": "Presentation.",
+    "M3": "Presentation."
+   }
+  },
+  {
+   "day": 26,
+   "date": "2027-01-07",
+   "theme": "SUBMISSION",
+   "tasks": {
+    "M1": [
+     {
+      "id": "d26-M1-1",
+      "text": "Submit repo, documents, APK and report"
+     },
+     {
+      "id": "d26-M1-2",
+      "text": "Give the demo"
+     }
+    ],
+    "M2": [
+     {
+      "id": "d26-M2-1",
+      "text": "Demonstrate WiFi and dashboard"
+     }
+    ],
+    "M3": [
+     {
+      "id": "d26-M3-1",
+      "text": "Demonstrate app and calling"
+     }
+    ]
+   },
+   "learn": {
+    "M1": "Delivery.",
+    "M2": "Delivery.",
+    "M3": "Delivery."
+   }
+  }
+ ]
+}
