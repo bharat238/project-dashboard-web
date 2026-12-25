@@ -1,46 +1,30 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { merge } from "./src/merge.js";
 
-// Local-only stand-in for api/state.js so ticking and syncing work in `npm run dev`
-// without any database. On Vercel the real api/state.js (Upstash Redis) is used.
+// Local-only stand-in for api/project.js so teamwork and syncing work in `npm run dev`.
+// On Vercel the real api/project.js (Upstash Redis) is used.
 function devApi() {
   const store = {};
-  const PEOPLE = ["Bharat", "Abhishek", "Akash"];
   return {
-    name: "lodgelink-dev-api",
-    apply: "serve",
+    name: "dev-api", apply: "serve",
     configureServer(server) {
-      server.middlewares.use("/api/state", (req, res) => {
-        const send = (code, body) => {
-          res.statusCode = code;
-          res.setHeader("Content-Type", "application/json");
-          res.setHeader("Cache-Control", "no-store");
-          res.end(JSON.stringify(body));
-        };
-        if (req.method === "GET") return send(200, { done: store });
-        if (req.method === "POST") {
-          let raw = "";
-          req.on("data", (c) => (raw += c));
-          req.on("end", () => {
-            try {
-              const { id, done, by } = JSON.parse(raw || "{}");
-              if (typeof id !== "string" || !PEOPLE.includes(by)) return send(400, { error: "Invalid request" });
-              if (done) store[id] = { by, at: Date.now() };
-              else delete store[id];
-              send(200, { ok: true });
-            } catch {
-              send(400, { error: "Invalid JSON" });
-            }
-          });
-          return;
-        }
-        send(405, { error: "Method not allowed" });
+      server.middlewares.use("/api/project", (req, res) => {
+        const send = (c, b) => { res.statusCode = c; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(b)); };
+        const code = new URL(req.url, "http://x").searchParams.get("code");
+        if (!code) return send(400, { error: "Bad project code" });
+        if (req.method === "GET") return store[code] ? send(200, { project: store[code] }) : send(404, { error: "Project not found" });
+        let raw = ""; req.on("data", (c) => (raw += c));
+        req.on("end", () => {
+          try { store[code] = merge(store[code], JSON.parse(raw).project); send(200, { project: store[code] }); }
+          catch { send(400, { error: "Bad project" }); }
+        });
+      });
+      server.middlewares.use("/api/guide", (req, res) => {
+        res.statusCode = 503; res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ error: "The AI guide runs on Vercel. Deploy, then add ANTHROPIC_API_KEY." }));
       });
     },
   };
 }
-
-export default defineConfig({
-  plugins: [react(), devApi()],
-  server: { host: true, port: 5173 },
-});
+export default defineConfig({ plugins: [react(), devApi()], server: { host: true, port: 5173 } });

@@ -1,15 +1,25 @@
-# LodgeLink Team Dashboard
+# Student Project Manager
 
-React + Vite. Shared ticks are stored in Upstash Redis through `api/state.js`.
+Guided project management for final year students. See `docs/ARCHITECTURE.md` for the full design and the AI guide system prompt.
 
-## Deploy on Vercel
-1. Push this folder to a GitHub repo.
-2. Vercel: Add New > Project > import the repo (Vite is detected).
-3. In the project, open Storage > Marketplace > Upstash Redis > create and connect it to the project (adds the REST URL and token variables).
-4. Redeploy. Every member opens the same link and picks their name top right.
+## Run on your computer
+```bash
+npm install
+npm run dev
+```
+Open http://localhost:5173 . Teamwork sync works locally in memory (resets when you stop the server). The AI guide needs the deployed version.
 
-## Run locally
-`npm install`, then `npx vercel dev` (needs the env vars; `vercel env pull`). Plain `npm run dev` works too, but ticks are saved only in your browser.
+## Deploy
+1. Push this folder to a new GitHub repository (package.json must be at the repo root).
+2. Vercel: Add New, Project, import the repo.
+3. Project, Storage, Marketplace, Upstash Redis: create it and connect it to the project (free plan is enough).
+4. Project, Settings, Environment Variables: add `ANTHROPIC_API_KEY` (your key from console.anthropic.com). Optional: `GUIDE_MODEL` to change the model (default `claude-sonnet-5-5`).
+5. Redeploy. Open the site, create a project, and share the link from Settings with your team.
 
-## Update tasks
-Edit the vault, then run `python3 scripts/build_data.py` (change the vault path inside) to rebuild `src/data.json` (tasks, prompts, learn topics).
+## Check it works
+- Open `/api/project?code=abcdefgh12` on your site. `{"error":"Project not found"}` means the database works. "Database is not connected" means step 3 is missing.
+- The top right of the app says "Live, shared with team" when syncing works.
+- Guide: ask "What should I do next?". If it says the guide is not switched on, step 4 is missing.
+
+## Cost
+Redis free plan covers a small team. Each guide question costs a small amount on your Anthropic account. The server limits each project to 60 questions a day.
