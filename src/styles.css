@@ -282,3 +282,7 @@ strong small { color: var(--mute); font-size: .5em; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* keep the guide input above the phone dock */
 @media (max-width: 959px) { .chat .addrow { position: sticky; bottom: calc(86px + env(safe-area-inset-bottom)); background: var(--card); padding-block: 8px; } }
+
+/* hide every scrollbar; wheel, touch and keyboard scrolling still work */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
