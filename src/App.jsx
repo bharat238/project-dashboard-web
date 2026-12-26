@@ -44,7 +44,7 @@ function BottomNav({ p, edit, code, view }) {
   return (<>
     <div className="dock">
       <nav aria-label="Main">
-        {main.map(([k, l]) => <a key={k} href={`#/${code}/${k}`} className={view === k ? "on" : ""} aria-label={l} aria-current={view === k ? "page" : undefined} {...press(k)}><Icon n={k} /><span>{l}</span></a>)}
+        {main.map(([k, l]) => <a key={k} href={`#/${code}/${k}`} className={view === k ? "on" : ""} aria-current={view === k ? "page" : undefined} {...press(k)}><Icon n={k} /><span>{l}</span></a>)}
       </nav>
       {view !== "guide" && <button className="fab" aria-label="Add a task" onClick={() => setPop(pop === "task" ? "" : "task")}><Icon n="plus" /></button>}
     </div>
@@ -123,7 +123,7 @@ function Workspace({ code, view }) {
             : view === "tools" ? <Tools {...{ p, edit }} />
             : view === "guide" ? <Guide {...{ p, code, me }} />
             : view === "settings" ? <Settings {...{ p, edit, code }} />
-            : <Overview {...{ p, code, me }} />}
+            : <Overview {...{ p, code, me, edit }} />}
         </main>
       </div>
       <BottomNav {...{ p, edit, code, view }} />
@@ -279,13 +279,13 @@ function DocRow({ d, p, edit }) {
     <article className={`card doc ${d.status === "done" ? "done" : ""}`}>
       <div className="docrow">
         <button className="tt" onClick={() => setOpen(!open)} aria-expanded={open}>{d.title}</button>
+        <button className="edit" onClick={() => setOpen(!open)}>{open ? "Close" : "Edit"}</button>
         <select className={`sel st ${d.status}`} value={d.status} onChange={(e) => up({ status: e.target.value })} aria-label="Status">{STATUS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
       </div>
-      <div className="tline">
+      {(owner || d.due || d.link) && <div className="tline">
         {owner && <span className="pill">{owner}</span>}{d.due && <span className="pill">Due {fmt(d.due)}</span>}
         {/^https?:\/\//.test(d.link) && <a className="chip" href={d.link} target="_blank" rel="noreferrer">Open file</a>}
-        <button className="edit" onClick={() => setOpen(!open)}>{open ? "Close" : "Edit"}</button>
-      </div>
+      </div>}
       {open && (<div className="tedit">
         <input className="in boxed" value={d.title} onChange={(e) => up({ title: e.target.value })} aria-label="Document" />
         <div className="tmeta"><Who p={p} v={d.owner} on={(v) => up({ owner: v })} empty="No owner" /><input className="in boxed date" type="date" value={d.due} onChange={(e) => up({ due: e.target.value })} aria-label="Due" /></div>
