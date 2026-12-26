@@ -1,76 +1,67 @@
-import { live, patch, now, stats, fmt, ago, short, askGuide, STATUS } from "../lib.js";
-import { Icon, Avatar } from "../ui.jsx";
+import { live, stats, fmt, ago, short, askGuide, STATUS } from "../lib.js";
+import { Card, PageHead, Avatar, Go, Bar } from "../ui.jsx";
 
-/* Reading order: 1. the task to do now, 2. time left, 3. where you are on the route, 4. the rest. */
-export default function Overview({ p, code, me, edit }) {
+export default function Overview({ p, code, me }) {
   const s = stats(p);
   const to = (v) => `#/${code}/${v}`;
-  const open = s.tasks.filter((t) => !t.done);
-  const inPhase = open.filter((t) => t.phase === s.cur?.id);
-  const [first, ...rest] = inPhase.length ? inPhase : open;
+  const next = s.tasks.filter((t) => !t.done && t.phase === s.cur?.id).slice(0, 4);
   const mem = live(p.members);
-  const docs = live(p.docs);
-  const recent = s.tasks.filter((t) => t.done && t.at).sort((x, y) => y.at - x.at).slice(0, 4);
+  const mine = mem.find((m) => m.id === me);
+  const recent = s.tasks.filter((t) => t.done && t.at).sort((x, y) => y.at - x.at).slice(0, 5);
   const openPhase = (id) => { sessionStorage.setItem("pm-sel", id); location.hash = to("plan"); };
-  const phaseOf = (t) => s.phases.find((x) => x.id === t.phase);
+  const curNo = s.phases.findIndex((x) => x.id === s.cur?.id) + 1;
   return (<>
-    <section className="now">
-      <div className="now-task">
-        <p className="now-label">Do this now{first && ` · ${short(phaseOf(first)?.name)}`}</p>
-        <h1>{first ? first.title : "All tasks are done. Check your documents, then submit."}</h1>
-        {first?.due && <p className={`due ${first.due < s.today ? "late" : ""}`}>{first.due < s.today ? "Overdue since" : "Due"} {fmt(first.due)}</p>}
-        <div className="actions">
-          {first ? <>
-            <button className="btn primary lg" onClick={() => edit((d) => patch(d.tasks, first.id, { done: true, by: me, at: now() }))}>Mark as done</button>
-            <a className="textlink" href={to("guide")} onClick={() => askGuide(first.title)}>How do I do this?</a>
-          </> : <a className="btn primary lg" href={to("docs")}>Check documents <Icon n="next" /></a>}
-        </div>
-      </div>
-      <div className="now-time">
-        <strong>{s.daysLeft < 0 ? "0" : s.daysLeft}</strong>
-        <span>days to submission<br />{fmt(p.meta.deadline)}</span>
-      </div>
-    </section>
+    <PageHead title={mine ? `Hello, ${mine.name.split(" ")[0]}` : "Dashboard"} note="Where your project stands today.">
+      <span className="pill big">Submission {fmt(p.meta.deadline)}</span>
+    </PageHead>
 
-    <dl className="figures">
-      <div><dt>Complete</dt><dd>{s.pct}%</dd></div>
-      <div><dt>Tasks done</dt><dd>{s.done}<small> of {s.total}</small></dd></div>
-      <div className={s.overdue ? "alarm" : ""}><dt>Overdue</dt><dd>{s.overdue}</dd></div>
-      <div><dt>Documents ready</dt><dd>{s.docsDone}<small> of {s.docsTotal}</small></dd></div>
-    </dl>
-
-    <section className="section">
-      <header><h2>Your route</h2><a className="textlink" href={to("plan")}>Open the plan</a></header>
-      <ol className="stations">{s.phases.map((ph, i) => (
-        <li key={ph.id} className={ph.id === s.cur?.id ? "here" : ph.total && ph.pct === 100 ? "done" : ""}>
-          <button onClick={() => openPhase(ph.id)} aria-current={ph.id === s.cur?.id ? "step" : undefined}>
-            <b>{i + 1}</b><span>{short(ph.name)}</span><small>{ph.done}/{ph.total} · {fmt(ph.end)}</small>
-          </button>
-        </li>))}</ol>
-    </section>
-
-    <div className="columns">
-      <section className="section">
-        <header><h2>After that</h2></header>
-        {rest.length ? <ul className="list">{rest.slice(0, 5).map((t) => <li key={t.id}><span className="grow">{t.title}<small>{t.due && `Due ${fmt(t.due)}`}</small></span><a className="textlink" href={to("guide")} onClick={() => askGuide(t.title)}>Explain</a></li>)}</ul>
-          : <p className="empty">Nothing else waiting in this phase.</p>}
+    <div className="bento">
+      <section className="card countdown span5">
+        <div><span className="label">{s.daysLeft < 0 ? "Deadline" : "Days left"}</span><strong>{s.daysLeft < 0 ? "Passed" : s.daysLeft}</strong></div>
+        <div className="platform"><span>Phase</span><b>{curNo || "-"}</b></div>
+        <p className={`state ${s.overdue ? "warn" : ""}`}>{s.overdue ? `${s.overdue} tasks overdue` : "On track, nothing overdue"} · {short(s.cur?.name)}</p>
       </section>
-      <div>
-        <section className="section">
-          <header><h2>Team</h2><a className="textlink" href={to("team")}>Manage</a></header>
-          <ul className="list">{mem.map((m) => { const own = s.tasks.filter((t) => t.assignee === m.id); const d = own.filter((t) => t.done).length;
-            return (<li key={m.id}><Avatar name={m.name} /><span className="grow">{m.name}<small>{m.role || "No role yet"}</small></span><span className="quiet">{own.length ? `${d} of ${own.length} done` : "No tasks yet"}</span></li>); })}</ul>
-        </section>
-        <section className="section">
-          <header><h2>Documents</h2><a className="textlink" href={to("docs")}>Update</a></header>
-          <div className="seg-bar" aria-hidden="true">{STATUS.map(([k]) => <i key={k} className={k} style={{ flexGrow: docs.filter((d) => d.status === k).length }} />)}</div>
-          <ul className="legend">{STATUS.map(([k, l]) => <li key={k}><i className={k} />{l} <b>{docs.filter((d) => d.status === k).length}</b></li>)}</ul>
-        </section>
-        {recent.length > 0 && <section className="section">
-          <header><h2>Recently done</h2></header>
-          <ul className="list">{recent.map((t) => <li key={t.id}><span className="grow">{t.title}<small>{mem.find((m) => m.id === t.by)?.name || "Team"} · {ago(t.at)}</small></span></li>)}</ul>
-        </section>}
-      </div>
+
+      <section className="card stat span2"><header><span className="label">Complete</span><Go href={to("plan")} label="Open plan" /></header>
+        <strong>{s.pct}%</strong><Bar pct={s.pct} /></section>
+      <section className="card stat span2"><header><span className="label">Tasks</span><Go href={to("plan")} label="Open tasks" /></header>
+        <strong>{s.done}<small>/{s.total}</small></strong>
+        <div className="dots" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} className={i < Math.round(s.pct * 0.3) ? "on" : ""} />)}</div></section>
+      <section className="card stat span3"><header><span className="label">Documents</span><Go href={to("docs")} label="Open documents" /></header>
+        <strong>{s.docsDone}<small>/{s.docsTotal}</small></strong>
+        <div className="seg-bar" aria-hidden="true">{STATUS.map(([k]) => <i key={k} className={k} style={{ flexGrow: live(p.docs).filter((d) => d.status === k).length }} />)}</div>
+        <ul className="legend">{STATUS.map(([k, l]) => <li key={k}><i className={k} />{l} <b>{live(p.docs).filter((d) => d.status === k).length}</b></li>)}</ul></section>
+
+      <Card className="span8" title="Phase progress" note="Select a bar to open that phase." go={[to("plan"), "Open plan"]}>
+        <div className="chart">{s.phases.map((ph, i) => (
+          <button key={ph.id} className={`cbar ${ph.id === s.cur?.id ? "now" : ""}`} onClick={() => openPhase(ph.id)} aria-label={`${ph.name}: ${ph.done} of ${ph.total} tasks done`} title={`${ph.name}: ${ph.done}/${ph.total}`}>
+            <div className="track"><i style={{ height: ph.pct + "%" }} />{ph.id === s.cur?.id && <em style={{ bottom: ph.pct + "%" }}>{ph.pct}%</em>}</div>
+            <span><u>{short(ph.name)}</u><s>{i + 1}</s></span>
+          </button>))}
+        </div>
+      </Card>
+
+      <Card className="span4" title="Timeline">
+        <ol className="route compact">{s.phases.map((ph) => (
+          <li key={ph.id} className={ph.id === s.cur?.id ? "now" : ph.total && ph.pct === 100 ? "done" : ""}>
+            <button onClick={() => openPhase(ph.id)}>{short(ph.name)}</button><time>{fmt(ph.end)}</time></li>))}</ol>
+      </Card>
+
+      <Card className="span6" title="Do this next" note={s.cur?.why} go={[to("plan"), "Open the full plan"]}>
+        {next.length ? <ul className="list">{next.map((t) => <li key={t.id}><span className="grow">{t.title}<small>{t.due && `Due ${fmt(t.due)}`}</small></span><a className="chip" href={to("guide")} onClick={() => askGuide(t.title)}>Ask the guide</a></li>)}</ul>
+          : <p className="empty">All tasks are done. Check the Documents page, then submit.</p>}
+      </Card>
+
+      <Card className="span6" title="Team" go={[to("team"), "Open team"]}>
+        <ul className="list">{mem.map((m) => { const own = s.tasks.filter((t) => t.assignee === m.id); const d = own.filter((t) => t.done).length;
+          return (<li key={m.id}><Avatar name={m.name} /><span className="grow">{m.name}<small>{m.role || "No role yet"}</small></span><span className="pill">{own.length ? `${d}/${own.length} done` : "No tasks"}</span></li>); })}</ul>
+      </Card>
+
+      <Card className="span12" title="Recently done">
+        {recent.length ? <ul className="list">{recent.map((t) => { const who = mem.find((m) => m.id === t.by)?.name || "Team";
+          return <li key={t.id}><Avatar name={who} /><span className="grow">{t.title}<small>{who}</small></span><time>{ago(t.at)}</time></li>; })}</ul>
+          : <p className="empty">Nothing done yet. Tick your first task on the Plan page.</p>}
+      </Card>
     </div>
   </>);
 }
